@@ -4,7 +4,7 @@
 # Nothing here is stack specific. Two things are left to you:
 #   1. the runtime setup (Node, Python, Go, ...) and the install step: see the commented placeholder below;
 #   2. making this check required for merges on your host (Settings > Branches or Rules), if you want that.
-# Cost: superseded runs are cancelled, and docs-only pushes are skipped (paths-ignore). Adjust the filter to your repo.
+# Cost: superseded runs are cancelled. No paths filter: the gates check is required on main, so it must report on every PR, docs-only ones too.
 # Every action is pinned to a commit SHA (the tag is in the comment): a tag can be moved to other code, a SHA cannot.
 # Dependabot or Renovate can keep the SHAs current.
 name: gates
@@ -12,9 +12,7 @@ name: gates
 on:
   push:
     branches: [main]
-    paths-ignore: ['**/*.md', 'docs/**']
   pull_request:
-    paths-ignore: ['**/*.md', 'docs/**']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
