@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  config-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Config files are valid JSON
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of ["queue.config.json", ".claude/settings.json"]) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+              console.log("ok", f);
+            }'
