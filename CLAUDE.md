@@ -29,3 +29,5 @@ Standing notes for Claude working in this project. The detail lives in team memo
 ## GitHub commit and PR discussions
 - Say only what Claude can actually do. Don't imply that a commit or PR change is possible when it isn't.
 - Model identifiers stay out of commit messages, PR titles and PR bodies. Don't suggest amend, follow-up commits, or rule changes as a way around that.
+
+@CLAUDE.queue.md
