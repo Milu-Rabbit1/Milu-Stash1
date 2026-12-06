@@ -1,10 +1,21 @@
 {
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
   "worktree": {
     "baseRef": "head"
   },
+  "extraKnownMarketplaces": {
+    "ravenseat": {
+      "source": {
+        "source": "github",
+        "repo": "vegardjorg/ravenseat"
+      }
+    }
+  },
   "subagentPromptCacheTtl": "1h",
   "autoCompactWindow": 300000,
-  "env": {
-    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  "enabledPlugins": {
+    "ravenseat@ravenseat": true
   }
 }
