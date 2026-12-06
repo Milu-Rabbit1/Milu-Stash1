@@ -12,8 +12,8 @@
   "gateEvidence": { "mode": "own", "external": [] },
   "_gates": "Shell commands the tracks run before delivery (gates.mjs --quick / --full). Empty lists = no gates. precheck (gates.mjs --precheck) runs first and stops at the first red check; null = the standard checks, or a list where {changed} = the changed files and {file} = once per file.",
   "gates": {
-    "quick": [],
-    "full": [],
+    "quick": ["git diff --check main...HEAD"],
+    "full": ["git diff --check main...HEAD", "node -e \"JSON.parse(require('fs').readFileSync('queue.config.json','utf8'))\""],
     "precheck": null,
     "precheckBudgetSec": 120,
     "redOnBase": null,
